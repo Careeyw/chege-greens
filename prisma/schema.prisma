@@ -1,0 +1,90 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Product {
+  id          String   @id @default(cuid())
+
+  name        String
+  description String
+
+  price       Int
+
+  image       String
+
+  category    String
+
+  stock       Int
+
+  featured    Boolean  @default(false)
+
+  available   Boolean  @default(true)
+
+  unit        String   @default("Piece")
+
+  createdAt   DateTime @default(now())
+
+  updatedAt   DateTime @updatedAt
+
+  orderItems  OrderItem[]
+}
+model Customer {
+  id          String   @id @default(cuid())
+  firstName   String
+  lastName    String
+  phone       String
+  email       String?
+  county      String
+  town        String
+  address     String
+  createdAt   DateTime @default(now())
+
+  orders      Order[]
+}
+
+model Order {
+  id                 String      @id @default(cuid())
+  customerId         String
+  subtotal           Decimal
+  deliveryFee        Decimal
+  total              Decimal
+  status             String      @default("Pending")
+  paymentStatus      String      @default("Pending")
+  mpesaReceipt       String?
+  checkoutRequestId  String?
+  merchantRequestId  String?
+  createdAt          DateTime    @default(now())
+
+  customer           Customer    @relation(fields: [customerId], references: [id])
+  items              OrderItem[]
+}
+
+model OrderItem {
+  id         String   @id @default(cuid())
+  orderId    String
+  productId  String
+  quantity   Int
+  price      Decimal
+
+  order      Order    @relation(fields: [orderId], references: [id])
+  product    Product  @relation(fields: [productId], references: [id])
+}
+model User {
+  id        String   @id @default(cuid())
+
+  firstName String
+  lastName  String
+
+  email     String   @unique
+
+  phone     String
+
+  password  String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
