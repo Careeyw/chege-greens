@@ -33,13 +33,13 @@ export default function Navbar() {
             height={60}
           />
 
-          <h1 className="text-2xl font-bold text-green-700">
+          <h1 className="hidden sm:block text-2xl font-bold text-green-700">
             Chege Greens
           </h1>
         </Link>
 
         {/* Navigation */}
-        <ul className="flex gap-8 text-gray-700 font-medium">
+       <ul className="hidden md:flex gap-8 text-gray-700 font-medium">
 
           <li>
             <Link
@@ -82,7 +82,7 @@ export default function Navbar() {
         {/* Cart */}
         <Link
           href="/cart"
-          className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-xl transition duration-300"
+         className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-3 sm:px-5 py-3 rounded-xl transition duration-300 whitespace-nowrap"
         >
           <ShoppingCart size={20} />
           Cart ({mounted ? totalItems : 0})
